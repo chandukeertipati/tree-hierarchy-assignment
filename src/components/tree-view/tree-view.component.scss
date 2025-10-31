@@ -1,0 +1,13 @@
+ul {
+    margin-left: 20px;
+    padding-left: 10px;
+  }
+  
+  li {
+    list-style: none;
+    margin: 4px 0;
+  }
+  
+  ul ul li::before {
+    content: "- ";
+  }

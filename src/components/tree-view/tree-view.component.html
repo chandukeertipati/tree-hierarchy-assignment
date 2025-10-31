@@ -1,0 +1,15 @@
+<ul>
+    <ng-container *ngTemplateOutlet="recursiveList; context:{ $implicit: root }"></ng-container>
+  </ul>
+  
+  <ng-template #recursiveList let-node>
+    <li>
+      {{ node }}
+      <ul *ngIf="getChildren(node).length > 0">
+        <ng-container *ngFor="let child of getChildren(node)">
+          <ng-container *ngTemplateOutlet="recursiveList; context:{ $implicit: child }"></ng-container>
+        </ng-container>
+      </ul>
+    </li>
+  </ng-template>
+  
